@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --color-cassandra-void: #1e132a;
+  --color-cassandra-surface: #2d1e3e;
+  --color-cassandra-code: #130b1b;
+  --color-cassandra-gold: #e9c46a;
+  --color-cassandra-mystic: #2a9d8f;
+  --color-cassandra-crimson: #9b2226;
+  --color-cassandra-cream: #f4ebd9;
+  --color-cassandra-muted: #a393b3;
+
+  --color-syntax-keyword: #e76f51;
+  --color-syntax-string: #e9c46a;
+  --color-syntax-function: #48cae4;
+  --color-syntax-comment: #6d597a;
+
+  --font-display: var(--font-cinzel), 'Cinzel Decorative', serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), 'Fira Code', monospace;
+
+  --shadow-mystic-glow: 0 0 15px rgba(42, 157, 143, 0.3);
+  --shadow-gold-glow: 0 0 10px rgba(233, 196, 106, 0.2);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.625rem;
+  --background: #1e132a;
+  --foreground: #f4ebd9;
+  --card: #2d1e3e;
+  --card-foreground: #f4ebd9;
+  --popover: #2d1e3e;
+  --popover-foreground: #f4ebd9;
+  --primary: #2a9d8f;
+  --primary-foreground: #f4ebd9;
+  --secondary: #2d1e3e;
+  --secondary-foreground: #f4ebd9;
+  --muted: #2d1e3e;
+  --muted-foreground: #a393b3;
+  --accent: #3a2950;
+  --accent-foreground: #f4ebd9;
+  --destructive: #9b2226;
+  --border: rgba(233, 196, 106, 0.25);
+  --input: rgba(233, 196, 106, 0.3);
+  --ring: #2a9d8f;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+.mystic-backdrop {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(233, 196, 106, 0.08), transparent 55%),
+    radial-gradient(circle at 85% 30%, rgba(42, 157, 143, 0.06), transparent 40%),
+    radial-gradient(circle at 15% 75%, rgba(155, 34, 38, 0.06), transparent 40%),
+    radial-gradient(rgba(233, 196, 106, 0.07) 1px, transparent 1px);
+  background-size: auto, auto, auto, 28px 28px;
+}
+
+.mystic-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.mystic-scroll::-webkit-scrollbar-thumb {
+  background: rgba(233, 196, 106, 0.2);
+  border-radius: 9999px;
+}
