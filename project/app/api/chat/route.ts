@@ -6,7 +6,7 @@ import {
 } from 'ai'
 import type { CassandraMessage } from '@/lib/usage'
 
-const MODEL = 'anthropic/claude-sonnet-5.5'
+const MODEL = 'qwen/qwen3.8-27b'
 
 export const maxDuration = 60
 
