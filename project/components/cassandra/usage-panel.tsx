@@ -25,6 +25,11 @@ export function UsageCard({ usage, cumulative, model }: UsageCardProps) {
         <Stat label="completion_tokens" value={usage.completionTokens} />
         <Stat label="total_tokens" value={usage.totalTokens} highlight />
       </dl>
+      {usage.totalTime != null && (
+        <p className="mt-2 text-[10px] uppercase tracking-wide text-cassandra-muted">
+          tiempo de conjuro: {usage.totalTime.toFixed(2)}s
+        </p>
+      )}
       {cumulative && (
         <p className="mt-3 border-t border-cassandra-gold/15 pt-2 text-cassandra-muted">
           {'Acumulado de la sesión: '}

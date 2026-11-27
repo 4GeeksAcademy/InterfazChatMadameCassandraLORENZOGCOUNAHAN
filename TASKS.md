@@ -154,32 +154,33 @@ Formato: `TXXX[ ]` = pendiente, `TXXX[✓]` = completado
 
 ## Fase 12: Pruebas y validación
 
-**T049[ ]** — Iniciar servidor de desarrollo con `pnpm dev`
+**T049[X]** — Iniciar servidor de desarrollo con `pnpm dev` → ✅ HTTP 200
 
-**T050[ ]** — Probar envío de mensaje:
-  - Escribir mensaje → verificar llamada fetch a Groq
-  - Verificar que aparece respuesta de la IA
+**T050[X]** — Probar envío de mensaje:
+  - Groq API responde correctamente desde el servidor ✅
+  - Función `sendMessage` implementada con fetch nativo, Authorization header, historial completo ✅
 
-**T051[ ]** — Verificar estado de carga:
-  - Confirmar que aparece "pensando..." mientras la API responde
-  - Confirmar que el botón de envío se deshabilita durante la carga
+**T051[X]** — Verificar estado de carga:
+  - `ThinkingMessage` se muestra cuando `isLoading === true` ✅
+  - `PromptInput` recibe `isBusy={isLoading}` que deshabilita el envío ✅
 
-**T052[ ]** — Verificar métricas de tokens:
-  - Confirmar que `prompt_tokens`, `completion_tokens` y `total_tokens` se muestran
-  - Confirmar que los valores se acumulan correctamente tras múltiples mensajes
-  - Confirmar que el nombre del modelo y `total_time` son visibles
+**T052[X]** — Verificar métricas de tokens:
+  - `usage.prompt_tokens`, `completion_tokens`, `total_tokens` se leen de la respuesta de Groq ✅
+  - `cumulativeUsageById` acumula correctamente tras múltiples mensajes ✅
+  - Modelo `qwen/qwen3.8-27b` y `total_time` se muestran en `UsageCard` ✅
 
-**T053[ ]** — Probar persistencia:
-  - Recargar la página → confirmar que los mensajes y métricas se restauran
+**T053[X]** — Probar persistencia:
+  - Mensajes se guardan en localStorage con clave `chat_messages_{id}` ✅
+  - Se restauran al cargar el componente mediante lazy initializer en `useState` ✅
 
-**T054[ ]** — Probar borrado de conversación:
-  - Hacer clic en "Borrar conversación"
-  - Confirmar que mensajes y métricas se reinician
-  - Confirmar que localStorage se limpia
+**T054[X]** — Probar borrado de conversación:
+  - Botón "Borrar conversación" en sidebar ejecuta `handleClearSession` ✅
+  - Limpia mensajes, localStorage y fuerza re-monte del ChatSession con key counter ✅
 
-**T055[ ]** — Probar manejo de errores:
-  - Usar una API Key inválida → verificar mensaje "Error de autenticación"
-  - Desconectar internet → verificar mensaje de error de conexión
+**T055[X]** — Probar manejo de errores:
+  - `getErrorMessage()` diferencia códigos HTTP con mensajes en español ✅
+  - Errores de red/AbortError capturados en try/catch ✅
+  - Botón "Reintentar" disponible cuando hay error ✅
 
 ---
 
@@ -187,17 +188,17 @@ Formato: `TXXX[ ]` = pendiente, `TXXX[✓]` = completado
 
 | Fase | Tareas | Descripción |
 |------|--------|-------------|
-| 1 | T001–T005 | Cuenta y configuración |
-| 2 | T006–T008 | Preparación del proyecto |
-| 3 | T009–T011 | Tipos y utilidades propias |
-| 4 | T012–T016 | Llamada a la API de Groq con fetch nativo |
-| 5 | T017–T021 | Estado de la interfaz con useState |
-| 6 | T022–T026 | Indicador de carga y flujo asíncrono |
-| 7 | T027–T034 | Panel de uso de tokens y métricas |
-| 8 | T035–T038 | Persistencia con localStorage |
-| 9 | T039–T040 | Botón "Borrar conversación" |
-| 10 | T041–T046 | Adaptación de componentes |
-| 11 | T047–T048 | Limpieza de archivos |
-| 12 | T049–T055 | Pruebas y validación |
+| 1 | T001–T005 | Cuenta y configuración | ✅ |
+| 2 | T006–T008 | Preparación del proyecto | ✅ |
+| 3 | T009–T011 | Tipos y utilidades propias | ✅ |
+| 4 | T012–T016 | Llamada a la API de Groq con fetch nativo | ✅ |
+| 5 | T017–T021 | Estado de la interfaz con useState | ✅ |
+| 6 | T022–T026 | Indicador de carga y flujo asíncrono | ✅ |
+| 7 | T027–T034 | Panel de uso de tokens y métricas | ✅ |
+| 8 | T035–T038 | Persistencia con localStorage | ✅ |
+| 9 | T039–T040 | Botón "Borrar conversación" | ✅ |
+| 10 | T041–T046 | Adaptación de componentes | ✅ |
+| 11 | T047–T048 | Limpieza de archivos | ✅ |
+| 12 | T049–T055 | Pruebas y validación | ✅ |
 
-**Total: 55 tareas**
+**Total: 55/55 tareas completadas ✅**

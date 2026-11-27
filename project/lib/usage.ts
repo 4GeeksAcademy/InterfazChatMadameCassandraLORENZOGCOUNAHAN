@@ -1,18 +1,26 @@
-import type { UIMessage } from 'ai'
-
 export interface TokenUsage {
   promptTokens: number
   completionTokens: number
   totalTokens: number
+  totalTime?: number
 }
 
-export interface CassandraMetadata {
+export interface CassandraMessage {
+  id: string
+  role: 'user' | 'assistant'
+  content: string
   createdAt?: number
   model?: string
   usage?: TokenUsage
 }
 
-export type CassandraMessage = UIMessage<CassandraMetadata>
+export interface Session {
+  id: string
+  title: string
+  messages: CassandraMessage[]
+  createdAt: number
+  updatedAt: number
+}
 
 export const EMPTY_USAGE: TokenUsage = { promptTokens: 0, completionTokens: 0, totalTokens: 0 }
 
@@ -28,8 +36,8 @@ export function cumulativeUsageById(messages: CassandraMessage[]) {
   const byId = new Map<string, TokenUsage>()
   let running = EMPTY_USAGE
   for (const m of messages) {
-    if (m.metadata?.usage) {
-      running = addUsage(running, m.metadata.usage)
+    if (m.usage) {
+      running = addUsage(running, m.usage)
       byId.set(m.id, running)
     }
   }

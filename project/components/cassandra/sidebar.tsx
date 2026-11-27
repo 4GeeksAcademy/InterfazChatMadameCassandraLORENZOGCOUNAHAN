@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { MessageSquare, PlusCircle, ScrollText } from 'lucide-react'
+import { MessageSquare, PlusCircle, ScrollText, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export interface SessionSummary {
@@ -38,6 +38,7 @@ interface SidebarProps {
   onNewSession: () => void
   onSelectSession: (id: string) => void
   onCastSpell: (prompt: string) => void
+  onClearSession?: () => void
   className?: string
 }
 
@@ -47,6 +48,7 @@ export function Sidebar({
   onNewSession,
   onSelectSession,
   onCastSpell,
+  onClearSession,
   className,
 }: SidebarProps) {
   return (
@@ -131,6 +133,17 @@ export function Sidebar({
           </>
         )}
       </nav>
+
+      {onClearSession && (
+        <button
+          type="button"
+          onClick={onClearSession}
+          className="mt-4 flex items-center justify-center gap-2 rounded-lg border border-cassandra-crimson/40 bg-cassandra-crimson/10 px-4 py-2 text-sm font-medium text-cassandra-cream transition-colors hover:border-cassandra-crimson/70 hover:bg-cassandra-crimson/20"
+        >
+          <Trash2 className="size-4" aria-hidden="true" />
+          Borrar conversación
+        </button>
+      )}
     </aside>
   )
 }
